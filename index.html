@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive parallax command site for KG Syndicate, also known as Khaos Generals."
+    />
+    <title>Khaos Generals | KG Syndicate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="brand-mark" href="#top" aria-label="Khaos Generals home">
+        <img src="KG_Logo.png" alt="" />
+        <span>Khaos Generals</span>
+      </a>
+      <nav>
+        <a href="#operations">Operations</a>
+        <a href="#grounds">Grounds</a>
+        <a href="#compilation">Compilation</a>
+        <a href="#network">Network</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-link" href="https://trello.com/b/QwXy4Rth/kg-syndicate" target="_blank" rel="noreferrer">
+          Trello
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero scene-panel" aria-labelledby="hero-title">
+        <div class="hero-copy-block">
+          <p class="eyebrow">KG Syndicate Command Dossier</p>
+          <h1 id="hero-title"><span>Khaos</span><span>Generals</span></h1>
+          <p class="hero-copy">
+            the official kg site
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="https://www.roblox.com/communities/538400228/KG-Syndicate#!/about" target="_blank" rel="noreferrer">
+              Open Roblox Group
+            </a>
+            <button class="icon-button" type="button" data-scroll-target="#operations" aria-label="Jump to operations">
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="zoom-stage hero-zoom" aria-label="Khaos Generals intro media">
+          <video id="heroVideo" class="zoom-media" src="kg-hero.mov" autoplay muted loop playsinline preload="auto"></video>
+          <div class="zoom-overlay">
+            <img src="KG_Logo.png" alt="" />
+            <div class="zoom-controls">
+              <button class="sound-button" type="button" data-video-toggle="heroVideo">Enable Audio</button>
+              <span>Scroll Zoom / 01</span>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="intro-band" aria-label="Syndicate metrics">
+        <div class="metric">
+          <span>04</span>
+          <p>Heads of operations</p>
+        </div>
+        <div class="metric">
+          <span>03</span>
+          <p>Operational games</p>
+        </div>
+        <div class="metric">
+          <span>02</span>
+          <p>Allied organizations</p>
+        </div>
+        <div class="metric">
+          <span>11</span>
+          <p>Opposition files</p>
+        </div>
+      </section>
+
+      <section class="operations scene-panel media-section" id="operations" aria-labelledby="operations-title">
+        <div class="section-bg" aria-hidden="true">
+          <img src="kg-operations.gif" alt="" />
+        </div>
+        <div class="section-heading">
+          <p class="eyebrow">02 / Command Chain</p>
+          <h2 id="operations-title">Heads of Operations</h2>
+          <p>
+            The Trello roster lists four lead command positions. The cards now link to both the Trello file and the
+            matching Roblox profile.
+          </p>
+        </div>
+        <div class="operations-layout">
+          <div class="ops-intel">
+            <img src="KG_Logo.png" alt="" />
+            <span>Operations Lens / 02</span>
+          </div>
+          <div class="command-grid" id="leaders"></div>
+        </div>
+      </section>
+
+      <section class="games-stage scene-panel" id="grounds" aria-labelledby="games-title">
+        <div class="games-copy">
+          <p class="eyebrow">03 / Operating Grounds</p>
+          <h2 id="games-title">Operational Games</h2>
+          <p>
+            Roblox environments from the KG Syndicate board, presented as clean launch checkpoints.
+          </p>
+        </div>
+        <div class="game-rail" id="games"></div>
+      </section>
+
+      <section class="compilation scene-panel media-section" id="compilation" aria-label="Compilation">
+        <div class="compilation-media" id="compilationMedia" aria-hidden="true">
+          <video id="compilationVideo" src="kg-compilation-bg.mp4" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+        <div class="compilation-mini">
+          <button class="sound-button mini-audio" type="button" id="playCompilation">Audio</button>
+          <a href="https://www.youtube.com/watch?v=t36g88Qrmus" target="_blank" rel="noreferrer">
+            Full Compilation
+          </a>
+        </div>
+      </section>
+
+      <section class="network scene-panel" id="network" aria-labelledby="network-title">
+        <div class="section-heading wide">
+          <p class="eyebrow">05 / Live Board</p>
+          <h2 id="network-title">Relations Network</h2>
+          <p>
+            Filter the organization files by status. Each card opens the matching Trello record.
+          </p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Network filters">
+          <button class="filter active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" type="button" data-filter="allies" role="tab" aria-selected="false">Allies</button>
+          <button class="filter" type="button" data-filter="opposition" role="tab" aria-selected="false">Opposition</button>
+          <button class="filter" type="button" data-filter="neutral" role="tab" aria-selected="false">Neutral</button>
+        </div>
+        <div class="network-shell">
+          <div class="radar" aria-hidden="true">
+            <img src="KG_Logo.png" alt="" />
+            <span></span>
+            <span></span>
+          </div>
+          <div class="network-grid" id="networkCards"></div>
+        </div>
+      </section>
+
+      <section class="archive scene-panel" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <p class="eyebrow">06 / Closed Files</p>
+          <h2 id="archive-title">Disbanded Archive</h2>
+          <p>
+            Former organization entries remain indexed for reference with subdued, sealed-record styling.
+          </p>
+        </div>
+        <div class="archive-grid" id="archiveCards"></div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="KG_Logo.png" alt="" />
+      <p>
+        Built from the public
+        <a href="https://trello.com/b/QwXy4Rth/kg-syndicate" target="_blank" rel="noreferrer">KG Syndicate Trello</a>
+        and Roblox links listed there.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
