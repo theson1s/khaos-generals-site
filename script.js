@@ -11,8 +11,17 @@ const boardData = {
       url: "https://trello.com/c/0fiJHkeg/3-khaosgeneral-spearhead",
     },
     {
+      name: "Khaos Morimoto",
+      role: "Warbound Sovereign",
+      currentName: "osmclody",
+      profile: "https://www.roblox.com/users/3330430792/profile",
+      avatar:
+        "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-FAE0ACCE8CF30D6D313B9D27A3D6DCB3-Png/420/420/AvatarHeadshot/Png/noFilter",
+      url: "https://trello.com/c/yDNEPAaH/4-khaosmorimoto-war-master",
+    },
+    {
       name: "Tadahiro",
-      role: "War Commander",
+      role: "Divine Commander",
       currentName: "Tadahiro",
       profile: "https://www.roblox.com/users/175177011/profile",
       avatar:
@@ -20,22 +29,12 @@ const boardData = {
       url: "https://trello.com/c/E7bjAbEd/5-tadahiro-war-commander",
     },
     {
-      name: "KhaosMorimoto",
-      role: "War Master",
-      currentName: "How2Osm",
-      profile: "https://www.roblox.com/users/3330430792/profile",
+      name: "depositts",
+      role: "Warlord",
+      currentName: "depositts",
+      profile: "https://www.roblox.com/users/93042625/profile",
       avatar:
-        "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-FAE0ACCE8CF30D6D313B9D27A3D6DCB3-Png/420/420/AvatarHeadshot/Png/noFilter",
-      url: "https://trello.com/c/yDNEPAaH/4-khaosmorimoto-war-master",
-    },
-    {
-      name: "Redsieus",
-      role: "War Lord",
-      currentName: "Redsieus",
-      profile: "https://www.roblox.com/users/155137993/profile",
-      avatar:
-        "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-175A64EE91D46F24EA13B3EA7E6A71DC-Png/420/420/AvatarHeadshot/Png/noFilter",
-      url: "https://trello.com/c/4ywkKG7D/6-redsieus-war-lord",
+        "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-CE6A205FD7718158E9247803A9549F6E-Png/420/420/AvatarHeadshot/Png/noFilter",
     },
   ],
   games: [
@@ -173,6 +172,7 @@ function renderLeaders() {
   leadersEl.innerHTML = boardData.leaders
     .map((leader, index) => {
       const number = String(index + 1).padStart(2, "0");
+      const fileLink = leader.url ? `<a href="${leader.url}" target="_blank" rel="noreferrer">Trello</a>` : "";
       return `
         <article class="command-card reveal">
           <div class="leader-media">
@@ -180,13 +180,14 @@ function renderLeaders() {
             <span>${number}</span>
           </div>
           <div class="leader-copy">
+            <small>Command ${number}</small>
             <p>${leader.role}</p>
             <h3>${leader.name}</h3>
-            <small>Roblox: ${leader.currentName}</small>
+            <span>Roblox: ${leader.currentName}</span>
           </div>
           <div class="leader-actions">
             <a href="${leader.profile}" target="_blank" rel="noreferrer">Profile</a>
-            <a href="${leader.url}" target="_blank" rel="noreferrer">Trello</a>
+            ${fileLink}
           </div>
         </article>
       `;
