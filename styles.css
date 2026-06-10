@@ -303,18 +303,20 @@ h3 {
 
 .icon-button span,
 .icon-button::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 0.68rem;
   height: 0.68rem;
   content: "";
   border-right: 2px solid var(--gold-soft);
   border-bottom: 2px solid var(--gold-soft);
-  transform: rotate(45deg) translateY(-3px);
+  transform: translate(-50%, -62%) rotate(45deg);
 }
 
 .icon-button::after {
-  position: absolute;
   opacity: 0.42;
-  transform: rotate(45deg) translate(4px, 1px);
+  transform: translate(-50%, -18%) rotate(45deg);
 }
 
 .zoom-stage {
